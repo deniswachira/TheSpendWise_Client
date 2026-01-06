@@ -8,7 +8,11 @@ import {
     Settings,
     Menu,
     X,
-    Wallet
+    Wallet,
+    Bell,
+    LogOut,
+    User,
+    ChevronDown
 } from 'lucide-react'
 
 interface NavItem {
@@ -18,115 +22,137 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-    { label: 'Dashboard', path: 'home', icon: <Home size={20} /> },
-    { label: 'Transactions', path: 'transactions', icon: <CreditCard size={20} /> },
-    { label: 'Budget', path: 'budget', icon: <Target size={20} /> },
-    { label: 'Reports', path: 'reports', icon: <PieChart size={20} /> },
-    { label: 'Settings', path: 'settings', icon: <Settings size={20} /> },
+    { label: 'Dashboard', path: '/dashboard/home', icon: <Home size={18} /> },
+    { label: 'Transactions', path: '/dashboard/transactions', icon: <CreditCard size={18} /> },
+    { label: 'Budget', path: '/dashboard/budget', icon: <Target size={18} /> },
+    { label: 'Reports', path: '/dashboard/reports', icon: <PieChart size={18} /> },
+    { label: 'Settings', path: '/dashboard/settings', icon: <Settings size={18} /> },
 ]
 
 const Navbar: React.FC = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [isProfileOpen, setIsProfileOpen] = useState(false)
     const location = useLocation()
 
     const isActiveRoute = (path: string) => {
-        return location.pathname === path
+        return location.pathname === path || location.pathname.startsWith(path + '/')
     }
 
     return (
-        <div className="navbar bg-base-100 shadow-sm border-b border-base-200 px-4">
-            {/* Brand/Logo */}
-            <div className="navbar-start">
-                <Link to="/" className="btn btn-ghost text-xl font-bold text-primary">
-                    <Wallet className="mr-2" size={24} />
-                    SpendWise
-                </Link>
-            </div>
+        <nav className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-700/50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+                <div className="flex items-center justify-between h-16">
+                    {/* Brand/Logo */}
+                    <Link to="/dashboard/home" className="flex items-center gap-2 group">
+                        <div className="p-2 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl group-hover:scale-105 transition-transform">
+                            <Wallet className="text-white" size={20} />
+                        </div>
+                        <span className="text-xl font-bold text-white">SpendWise</span>
+                    </Link>
 
-            {/* Desktop Navigation */}
-            <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1 space-x-2">
-                    {navItems.map((item) => (
-                        <li key={item.path}>
+                    {/* Desktop Navigation */}
+                    <div className="hidden lg:flex items-center gap-1">
+                        {navItems.map((item) => (
                             <Link
+                                key={item.path}
                                 to={item.path}
-                                className={`flex items-center space-x-2 ${isActiveRoute(item.path)
-                                        ? 'bg-primary text-primary-content'
-                                        : 'hover:bg-base-200'
+                                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${isActiveRoute(item.path)
+                                    ? 'bg-emerald-500/20 text-emerald-400'
+                                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
                                     }`}
                             >
                                 {item.icon}
                                 <span>{item.label}</span>
                             </Link>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-
-            {/* User Actions */}
-            <div className="navbar-end space-x-2">
-                {/* Notification Bell */}
-                <button className="btn btn-ghost btn-circle">
-                    <div className="indicator">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                                d="M15 17h5l-3.5-3.5c-.1-.1-.2-.3-.2-.5V9a6 6 0 00-12 0v3.5c0 .2-.1.4-.2.5L1 17h5" />
-                        </svg>
-                        <span className="badge badge-xs badge-primary indicator-item"></span>
-                    </div>
-                </button>
-
-                {/* Profile Dropdown */}
-                <div className="dropdown dropdown-end">
-                    <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar placeholder">
-                        <div className="bg-neutral text-neutral-content rounded-full w-10">
-                            <span className="text-sm">JD</span>
-                        </div>
-                    </div>
-                    <ul tabIndex={0} className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow border border-base-200">
-                        <li>
-                            <a className="justify-between">
-                                Profile
-                                <span className="badge">New</span>
-                            </a>
-                        </li>
-                        <li><a>Settings</a></li>
-                        <li><a>Logout</a></li>
-                    </ul>
-                </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    className="btn btn-ghost lg:hidden"
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                >
-                    {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-            </div>
-
-            {/* Mobile Menu Overlay */}
-            {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 w-full bg-base-100 shadow-lg border-t border-base-200 lg:hidden z-50">
-                    <ul className="menu menu-lg px-4 py-6">
-                        {navItems.map((item) => (
-                            <li key={item.path}>
-                                <Link
-                                    to={item.path}
-                                    className={`flex items-center space-x-3 p-4 rounded-lg ${isActiveRoute(item.path)
-                                            ? 'bg-primary text-primary-content'
-                                            : 'hover:bg-base-200'
-                                        }`}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                >
-                                    {item.icon}
-                                    <span>{item.label}</span>
-                                </Link>
-                            </li>
                         ))}
-                    </ul>
+                    </div>
+
+                    {/* User Actions */}
+                    <div className="flex items-center gap-2">
+                        {/* Notification Bell */}
+                        <button className="relative p-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all">
+                            <Bell size={20} />
+                            <span className="absolute top-2 right-2 w-2 h-2 bg-emerald-500 rounded-full"></span>
+                        </button>
+
+                        {/* Profile Dropdown */}
+                        <div className="relative">
+                            <button
+                                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                                className="flex items-center gap-2 p-1.5 pr-3 bg-slate-800 hover:bg-slate-700 rounded-xl transition-all"
+                            >
+                                <div className="w-8 h-8 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center">
+                                    <span className="text-white text-sm font-semibold">JD</span>
+                                </div>
+                                <span className="hidden sm:block text-slate-300 text-sm font-medium">John</span>
+                                <ChevronDown size={16} className={`text-slate-400 transition-transform ${isProfileOpen ? 'rotate-180' : ''}`} />
+                            </button>
+
+                            {/* Dropdown Menu */}
+                            {isProfileOpen && (
+                                <div className="absolute right-0 mt-2 w-56 bg-slate-800 border border-slate-700 rounded-xl shadow-xl py-2 z-50">
+                                    <div className="px-4 py-3 border-b border-slate-700">
+                                        <p className="text-white font-medium">John Doe</p>
+                                        <p className="text-slate-400 text-sm">john@example.com</p>
+                                    </div>
+                                    <Link
+                                        to="/profile"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                                        onClick={() => setIsProfileOpen(false)}
+                                    >
+                                        <User size={18} />
+                                        <span>Profile</span>
+                                        <span className="ml-auto px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-xs rounded-full">New</span>
+                                    </Link>
+                                    <Link
+                                        to="/settings"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors"
+                                        onClick={() => setIsProfileOpen(false)}
+                                    >
+                                        <Settings size={18} />
+                                        <span>Settings</span>
+                                    </Link>
+                                    <div className="border-t border-slate-700 mt-2 pt-2">
+                                        <button className="flex items-center gap-3 w-full px-4 py-2.5 text-rose-400 hover:text-rose-300 hover:bg-slate-700 transition-colors">
+                                            <LogOut size={18} />
+                                            <span>Logout</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            className="lg:hidden p-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        >
+                            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                        </button>
+                    </div>
                 </div>
-            )}
-        </div>
+            </div>
+
+            {/* Mobile Menu */}
+            <div className={`lg:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-96' : 'max-h-0'}`}>
+                <div className="px-4 py-4 bg-slate-800/50 border-t border-slate-700/50 space-y-1">
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.path}
+                            to={item.path}
+                            className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${isActiveRoute(item.path)
+                                ? 'bg-emerald-500/20 text-emerald-400'
+                                : 'text-slate-400 hover:text-white hover:bg-slate-700'
+                                }`}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                            {item.icon}
+                            <span>{item.label}</span>
+                        </Link>
+                    ))}
+                </div>
+            </div>
+        </nav>
     )
 }
 

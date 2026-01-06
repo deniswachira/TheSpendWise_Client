@@ -18,13 +18,25 @@ import {
     Zap,
     ChevronRight,
     Activity,
-    PieChart
+    PieChart,
+    Menu,
+    X
 } from 'lucide-react'
 
 const LandingPage: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false)
     const [playingDemo, setPlayingDemo] = useState(false)
     const [counters, setCounters] = useState({ users: 0, money: 0, savings: 0 })
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+    // Smooth scroll to section
+    const scrollToSection = (sectionId: string) => {
+        const element = document.getElementById(sectionId)
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' })
+        }
+        setMobileMenuOpen(false)
+    }
 
     // Animated counters effect
     useEffect(() => {
@@ -125,23 +137,68 @@ const LandingPage: React.FC = () => {
     ]
 
     return (
-        <div className="min-h-screen bg-slate-900">
+        <div className="min-h-screen bg-slate-900 scroll-smooth">
             {/* Navigation Bar */}
-            <div className="navbar bg-slate-900/95 backdrop-blur-xl fixed top-0 z-50 border-b border-slate-800/50 shadow-xl">
-                <div className="navbar-start">
-                    <Link to="/" className="btn btn-ghost text-xl font-bold text-emerald-400 hover:text-emerald-300">
-                        <Wallet className="mr-2" size={24} />
-                        SpendWise
-                    </Link>
+            <nav className="bg-slate-900/95 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 border-b border-slate-800/50 shadow-xl">
+                <div className="max-w-7xl mx-auto px-4">
+                    <div className="flex items-center justify-between h-16">
+                        {/* Logo */}
+                        <Link to="/" className="flex items-center text-xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+                            <Wallet className="mr-2" size={24} />
+                            SpendWise
+                        </Link>
+
+                        {/* Desktop Navigation */}
+                        <div className="hidden md:flex items-center space-x-1">
+                            <button onClick={() => scrollToSection('features')} className="px-4 py-2 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                Features
+                            </button>
+                            <button onClick={() => scrollToSection('how-it-works')} className="px-4 py-2 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                How It Works
+                            </button>
+                            <button onClick={() => scrollToSection('testimonials')} className="px-4 py-2 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                Testimonials
+                            </button>
+                        </div>
+
+                        {/* Desktop Auth Buttons */}
+                        <div className="hidden md:flex items-center space-x-3">
+                            <Link to="/auth/login" className="px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-all font-medium">Login</Link>
+                            <Link to="/auth/signup" className="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-emerald-500/25 transition-all">Get Started</Link>
+                        </div>
+
+                        {/* Mobile Menu Button */}
+                        <button
+                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                            className="md:hidden p-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-all"
+                            aria-label="Toggle menu"
+                        >
+                            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                        </button>
+                    </div>
+
+                    {/* Mobile Menu */}
+                    <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'}`}>
+                        <div className="flex flex-col space-y-2 pt-2">
+                            <button onClick={() => scrollToSection('features')} className="w-full text-left px-4 py-3 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                Features
+                            </button>
+                            <button onClick={() => scrollToSection('how-it-works')} className="w-full text-left px-4 py-3 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                How It Works
+                            </button>
+                            <button onClick={() => scrollToSection('testimonials')} className="w-full text-left px-4 py-3 text-slate-300 hover:text-emerald-400 hover:bg-slate-800/50 rounded-lg transition-all font-medium">
+                                Testimonials
+                            </button>
+                            <div className="border-t border-slate-700/50 my-2"></div>
+                            <Link to="/auth/login" className="w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg transition-all font-medium">Login</Link>
+                            <Link to="/auth/signup" className="w-full text-center px-4 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-lg shadow-lg transition-all">Get Started</Link>
+                        </div>
+                    </div>
                 </div>
-                <div className="navbar-end space-x-3">
-                    <Link to="/auth/login" className="btn btn-ghost text-slate-300 hover:text-white hover:bg-slate-800">Login</Link>
-                    <Link to="/auth/signup" className="btn bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white border-none shadow-lg hover:shadow-emerald-500/25">Get Started</Link>
-                </div>
-            </div>
+            </nav>
 
             {/* Hero Section */}
-            <section className="hero min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-16 relative overflow-hidden">
+            <section id="hero" className="hero min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-16 relative overflow-hidden">
                 {/* Modern animated background */}
                 <div className="absolute inset-0 overflow-hidden">
                     <div className="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-full blur-2xl animate-pulse"></div>
@@ -156,7 +213,7 @@ const LandingPage: React.FC = () => {
                         <div className={`space-y-8 text-left lg:text-left transition-all duration-1000 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-20 opacity-0'}`}>
                             <div className="space-y-6">
                                 <div className="inline-flex items-center px-6 py-3 mb-6 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-sm rounded-full border border-emerald-500/30">
-                                    <div className="w-2 h-2 bg-emerald-400 rounded-full mr-3 animate-pulse"></div>
+                                    <div className="w-2 h-2 bg-emerald-400 rounded-full mr-3"></div>
                                     <span className="text-emerald-400 font-semibold text-sm tracking-wide">#1 FINANCIAL PLATFORM</span>
                                 </div>
                                 <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
@@ -220,7 +277,7 @@ const LandingPage: React.FC = () => {
                                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                     <div className="relative text-center">
                                         <div className="p-3 bg-emerald-500/20 rounded-xl inline-flex mb-4">
-                                            <DollarSign className="text-emerald-400 animate-pulse" size={32} />
+                                            <DollarSign className="text-emerald-400" size={32} />
                                         </div>
                                         <div className="text-3xl font-bold text-white mb-2">${counters.money}B+</div>
                                         <div className="text-slate-400 font-medium">Money Tracked</div>
@@ -230,7 +287,7 @@ const LandingPage: React.FC = () => {
                                     <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 to-emerald-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                     <div className="relative text-center">
                                         <div className="p-3 bg-teal-500/20 rounded-xl inline-flex mb-4">
-                                            <TrendingUp className="text-teal-400 animate-bounce" size={32} />
+                                            <TrendingUp className="text-teal-400" size={32} />
                                         </div>
                                         <div className="text-3xl font-bold text-white mb-2">{counters.savings}%</div>
                                         <div className="text-slate-400 font-medium">Avg. Growth</div>
@@ -244,20 +301,20 @@ const LandingPage: React.FC = () => {
                                 <div className="relative">
                                     <div className="bg-gradient-to-r from-slate-700 to-slate-600 px-6 py-4 flex items-center justify-between border-b border-slate-600/50">
                                         <div className="flex items-center gap-2">
-                                            <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                                            <div className="w-3 h-3 bg-amber-500 rounded-full animate-pulse" style={{ animationDelay: '0.3s' }}></div>
-                                            <div className="w-3 h-3 bg-emerald-500 rounded-full animate-pulse" style={{ animationDelay: '0.6s' }}></div>
+                                            <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                                            <div className="w-3 h-3 bg-amber-500 rounded-full"></div>
+                                            <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
                                         </div>
                                         <span className="text-slate-300 font-semibold tracking-wide">SpendWise Dashboard</span>
                                     </div>
                                     <div className="p-8 space-y-6">
                                         <div className="flex justify-between items-center">
                                             <span className="text-slate-400 font-medium">Monthly Spending</span>
-                                            <span className="text-2xl font-bold text-white animate-pulse">$1,205</span>
+                                            <span className="text-2xl font-bold text-white">$1,205</span>
                                         </div>
                                         <div className="relative">
                                             <div className="h-3 bg-slate-700 rounded-full overflow-hidden">
-                                                <div className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full animate-pulse" style={{ width: '68%' }}></div>
+                                                <div className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full" style={{ width: '68%' }}></div>
                                             </div>
                                         </div>
                                         <div className="flex justify-between text-sm text-slate-400">
@@ -292,13 +349,13 @@ const LandingPage: React.FC = () => {
                             </div>
 
                             {/* Success metrics */}
-                            <div className="card bg-linear-to-r from-success/10 to-accent/10 border border-success/20 hover:scale-103 transition-all">
+                            <div className="card bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 hover:scale-105 transition-all rounded-2xl">
                                 <div className="card-body p-4">
                                     <div className="flex items-center gap-3">
-                                        <Award className="text-success animate-bounce" size={24} />
+                                        <Award className="text-emerald-400" size={24} />
                                         <div>
-                                            <div className="font-bold text-sm">Average User Success</div>
-                                            <div className="text-xs opacity-70">Save 30% more • Budget 95% accurate • Goals achieved 2x faster</div>
+                                            <div className="font-bold text-sm text-white">Average User Success</div>
+                                            <div className="text-xs text-slate-400">Save 30% more • Budget 95% accurate • Goals achieved 2x faster</div>
                                         </div>
                                     </div>
                                 </div>
@@ -324,7 +381,7 @@ const LandingPage: React.FC = () => {
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
                         <div className="group text-center p-6 bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 hover:border-emerald-500/50 transition-all duration-500 hover:transform hover:scale-105">
-                            <div className="text-4xl md:text-5xl font-bold text-emerald-400 mb-3 animate-pulse">
+                            <div className="text-4xl md:text-5xl font-bold text-emerald-400 mb-3">
                                 {counters.users.toLocaleString()}+
                             </div>
                             <div className="text-slate-300 font-semibold mb-2">Active Users</div>
@@ -366,17 +423,17 @@ const LandingPage: React.FC = () => {
                     </div>
 
                     {/* Live activity ticker */}
-                    <div className="card bg-base-100 shadow-lg border border-base-200 overflow-hidden hover:scale-102 transition-transform">
-                        <div className="card-body p-6">
+                    <div className="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 overflow-hidden hover:scale-[1.02] transition-transform shadow-xl">
+                        <div className="p-6">
                             <div className="flex items-center justify-center gap-4 text-sm">
-                                <div className="flex items-center gap-2 text-success">
-                                    <div className="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                                <div className="flex items-center gap-2 text-emerald-400">
+                                    <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
                                     <span className="font-medium">Live Activity:</span>
                                 </div>
-                                <div className="animate-pulse">
+                                <div className="text-slate-300">
                                     👥 Sarah K. just saved $133 this month •
                                     📊 Michael O. reached his budget goal •
-                                    ✨ Grace M. completed her emergency fund •
+                                    ✨ Grace M. completed her emergency fund
                                 </div>
                             </div>
                         </div>
@@ -385,7 +442,7 @@ const LandingPage: React.FC = () => {
             </section>
 
             {/* Features Section */}
-            <section className="py-24 bg-slate-800">
+            <section id="features" className="py-24 bg-slate-800 scroll-mt-16">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="text-center mb-20">
                         <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full border border-blue-500/30 mb-6">
@@ -437,44 +494,47 @@ const LandingPage: React.FC = () => {
             </section>
 
             {/* How It Works Section */}
-            <section className="py-20 bg-base-200/50">
+            <section id="how-it-works" className="py-20 bg-gradient-to-b from-slate-800 to-slate-900 scroll-mt-16">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-4xl font-bold text-base-content mb-4">
-                            How SpendWise Works
+                        <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-teal-500/20 to-emerald-500/20 rounded-full border border-teal-500/30 mb-6">
+                            <span className="text-teal-400 font-semibold text-sm tracking-wide">SIMPLE PROCESS</span>
+                        </div>
+                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                            How SpendWise <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-400">Works</span>
                         </h2>
-                        <p className="text-lg text-base-content/70">
+                        <p className="text-xl text-slate-400 max-w-2xl mx-auto">
                             Get started in minutes and take control of your finances today
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div className="text-center space-y-4 hover:scale-105 transition-transform">
-                            <div className="w-16 h-16 bg-primary text-primary-content rounded-full flex items-center justify-center text-2xl font-bold mx-auto animate-bounce">
+                        <div className="group text-center space-y-4 p-8 bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 hover:border-emerald-500/50 hover:scale-105 transition-all duration-300">
+                            <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto group-hover:scale-110 transition-transform">
                                 1
                             </div>
-                            <h3 className="text-xl font-bold">Sign Up & Set Goals</h3>
-                            <p className="text-base-content/70">
+                            <h3 className="text-xl font-bold text-white">Sign Up & Set Goals</h3>
+                            <p className="text-slate-400">
                                 Create your account, input your salary, and set your monthly budgets and savings goals.
                             </p>
                         </div>
 
-                        <div className="text-center space-y-4 hover:scale-105 transition-transform">
-                            <div className="w-16 h-16 bg-secondary text-secondary-content rounded-full flex items-center justify-center text-2xl font-bold mx-auto animate-bounce" style={{ animationDelay: '0.2s' }}>
+                        <div className="group text-center space-y-4 p-8 bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 hover:border-blue-500/50 hover:scale-105 transition-all duration-300">
+                            <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto group-hover:scale-110 transition-transform">
                                 2
                             </div>
-                            <h3 className="text-xl font-bold">Track Daily Expenses</h3>
-                            <p className="text-base-content/70">
+                            <h3 className="text-xl font-bold text-white">Track Daily Expenses</h3>
+                            <p className="text-slate-400">
                                 Log your expenses quickly as you spend. Categorize everything from digital payments to cash purchases.
                             </p>
                         </div>
 
-                        <div className="text-center space-y-4 hover:scale-105 transition-transform">
-                            <div className="w-16 h-16 bg-accent text-accent-content rounded-full flex items-center justify-center text-2xl font-bold mx-auto animate-bounce" style={{ animationDelay: '0.4s' }}>
+                        <div className="group text-center space-y-4 p-8 bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 hover:border-purple-500/50 hover:scale-105 transition-all duration-300">
+                            <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto group-hover:scale-110 transition-transform">
                                 3
                             </div>
-                            <h3 className="text-xl font-bold">Get Smart Insights</h3>
-                            <p className="text-base-content/70">
+                            <h3 className="text-xl font-bold text-white">Get Smart Insights</h3>
+                            <p className="text-slate-400">
                                 Receive personalized reports, budget alerts, and savings advice to optimize your finances.
                             </p>
                         </div>
@@ -483,55 +543,56 @@ const LandingPage: React.FC = () => {
             </section>
 
             {/* Testimonials Section */}
-            <section className="py-20 bg-base-100">
+            <section id="testimonials" className="py-20 bg-slate-900 scroll-mt-16">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-4xl font-bold text-base-content mb-4">
-                            Trusted by Thousands Worldwide
+                        <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-full border border-amber-500/30 mb-6">
+                            <span className="text-amber-400 font-semibold text-sm tracking-wide">TESTIMONIALS</span>
+                        </div>
+                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                            Trusted by Thousands <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">Worldwide</span>
                         </h2>
-                        <p className="text-lg text-base-content/70">
+                        <p className="text-xl text-slate-400 max-w-2xl mx-auto">
                             See how SpendWise has transformed financial habits across the globe
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {testimonials.map((testimonial, index) => (
-                            <div key={index} className="card bg-base-100 shadow-lg border border-base-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group">
-                                <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-primary to-secondary"></div>
-                                <div className="card-body p-8">
+                            <div key={index} className="group bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl border border-slate-600/50 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+                                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 to-orange-500"></div>
+                                <div className="p-8">
                                     <div className="flex justify-between items-start mb-4">
                                         <div className="flex mb-2">
                                             {[...Array(testimonial.rating)].map((_, i) => (
-                                                <Star key={i} className="text-warning fill-current animate-pulse" size={16} style={{ animationDelay: `${i * 0.1}s` }} />
+                                                <Star key={i} className="text-amber-400 fill-current" size={16} />
                                             ))}
                                         </div>
                                         {testimonial.verified && (
-                                            <div className="badge badge-success badge-sm gap-1">
-                                                <CheckCircle size={12} />
-                                                Verified
+                                            <div className="flex items-center gap-1 px-2 py-1 bg-emerald-500/20 rounded-full border border-emerald-500/30">
+                                                <CheckCircle size={12} className="text-emerald-400" />
+                                                <span className="text-xs text-emerald-400 font-medium">Verified</span>
                                             </div>
                                         )}
                                     </div>
-                                    <p className="text-base-content/90 mb-6 leading-relaxed font-medium">
+                                    <p className="text-slate-300 mb-6 leading-relaxed font-medium">
                                         "{testimonial.comment}"
                                     </p>
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center space-x-3">
-                                            <div className="avatar placeholder">
-                                                <div className="bg-linear-to-br from-primary to-secondary text-primary-content rounded-full w-12 h-12 hover:scale-110 transition-transform">
-                                                    <span className="text-lg font-bold">{testimonial.avatar}</span>
-                                                </div>
+                                            <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                                <span className="text-lg font-bold text-white">{testimonial.avatar}</span>
                                             </div>
                                             <div>
-                                                <div className="font-bold text-base-content">{testimonial.name}</div>
-                                                <div className="text-sm text-base-content/60">{testimonial.role}</div>
+                                                <div className="font-bold text-white">{testimonial.name}</div>
+                                                <div className="text-sm text-slate-400">{testimonial.role}</div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="mt-4 p-3 bg-success/10 rounded-lg border border-success/20 hover:scale-105 transition-transform">
+                                    <div className="mt-4 p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20 group-hover:scale-105 transition-transform">
                                         <div className="flex items-center gap-2">
-                                            <TrendingUp className="text-success animate-bounce" size={16} />
-                                            <span className="text-sm font-medium text-success">{testimonial.savings}</span>
+                                            <TrendingUp className="text-emerald-400" size={16} />
+                                            <span className="text-sm font-medium text-emerald-400">{testimonial.savings}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -553,7 +614,7 @@ const LandingPage: React.FC = () => {
                 <div className="max-w-5xl mx-auto text-center px-4 relative z-10">
                     {/* Urgency badge */}
                     <div className="inline-flex items-center gap-3 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-sm rounded-full px-8 py-3 mb-8 border border-emerald-500/30 hover:scale-105 transition-transform">
-                        <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
                         <span className="font-semibold text-emerald-400 tracking-wide">LIMITED TIME: Premium Features Free Until March 2026</span>
                     </div>
 
@@ -562,7 +623,7 @@ const LandingPage: React.FC = () => {
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-400"> Financial Elite</span>?
                     </h2>
                     <p className="text-xl md:text-2xl mb-12 text-slate-300 leading-relaxed max-w-4xl mx-auto">
-                        Over <span className="font-bold text-emerald-400 animate-pulse">{counters.users.toLocaleString()} professionals worldwide</span> have already
+                        Over <span className="font-bold text-emerald-400">{counters.users.toLocaleString()} professionals worldwide</span> have already
                         transformed their financial lives with our platform.
                         <br />Don't let another opportunity pass by. Your financial future starts now.
                     </p>

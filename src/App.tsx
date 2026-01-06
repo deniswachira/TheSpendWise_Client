@@ -13,16 +13,21 @@ import SignupPage from './pages/auth/SignupPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import LandingPage from './pages/LandingPage'
 
+// Context
+import { BudgetProvider } from './context/BudgetContext'
+
 // Layout component that includes navbar and footer for dashboard
 const DashboardLayout = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-base-100">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-    </div>
+    <BudgetProvider>
+      <div className="min-h-screen flex flex-col bg-slate-900">
+        <Navbar />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+    </BudgetProvider>
   )
 }
 
